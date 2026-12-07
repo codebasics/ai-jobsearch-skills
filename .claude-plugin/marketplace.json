@@ -1,0 +1,12 @@
+{
+  "name": "codebasics-job-search",
+  "owner": { "name": "Codebasics" },
+  "plugins": [
+    {
+      "name": "ai-job-search-team",
+      "source": "./",
+      "version": "0.2.0",
+      "description": "A free AI job search team by Codebasics."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: Release skill ZIP
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIP for the Claude app
+        run: cd skills && zip -r ../ai-job-search-team.zip ai-job-search-team -x '*.DS_Store'
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ai-job-search-team.zip
+            skills/ai-job-search-team/assets/job-search-tracker.xlsx
+          generate_release_notes: true

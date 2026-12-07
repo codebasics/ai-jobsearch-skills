@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{FULL_NAME}} · {{TARGET_ROLE}}</title>
+<meta name="description" content="{{FULL_NAME}}, {{TARGET_ROLE}}. {{ONE_LINE_PROOF}}">
+<style>
+  :root{--ink:#14202e;--muted:#5b6777;--line:#e3e8ef;--bg:#f7f9fc;--card:#fff;--accent:#2563eb;--accent-soft:#eaf1fe}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 64px}
+  header h1{font-size:40px;line-height:1.15;margin:0 0 6px}
+  .role{font-size:20px;color:var(--accent);font-weight:600;margin:0 0 12px}
+  .proof{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:640px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  section{margin-top:48px}
+  h2{font-size:22px;margin:0 0 16px}
+  .project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+  .project h3{margin:0 0 6px;font-size:19px}
+  .problem{color:var(--muted);margin:0 0 10px}
+  .result{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+  .links a{margin-right:14px;color:var(--accent);font-weight:600;text-decoration:none}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .skillbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .skillbox b{display:block;margin-bottom:4px}
+  .job{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+  .job span{color:var(--muted);white-space:nowrap}
+  footer{margin-top:56px;color:var(--muted);font-size:14px}
+  @media(max-width:600px){header h1{font-size:32px}.job{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>{{FULL_NAME}}</h1>
+    <p class="role">{{TARGET_ROLE}} · {{CITY}}</p>
+    <p class="proof">{{ONE_LINE_PROOF}}</p>
+    <div class="btns">
+      <a class="btn pri" href="{{RESUME_PDF_LINK}}">Resume</a>
+      <a class="btn" href="{{LINKEDIN_URL}}">LinkedIn</a>
+      <a class="btn" href="{{GITHUB_URL}}">GitHub</a>
+      <a class="btn" href="mailto:{{EMAIL}}">Email me</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Featured projects</h2>
+
+    <!-- Repeat this block for up to 3 projects, best one first. Delete unused blocks. -->
+    <div class="project">
+      <h3>{{PROJECT_1_TITLE}}</h3>
+      <p class="problem">{{PROJECT_1_PROBLEM_ONE_LINE}}</p>
+      <p class="result">{{PROJECT_1_RESULT_WITH_NUMBER}}</p>
+      <div class="tags"><span class="tag">{{TOOL_1}}</span><span class="tag">{{TOOL_2}}</span><span class="tag">{{TOOL_3}}</span></div>
+      <div class="links"><a href="{{PROJECT_1_LIVE_LINK}}">Live demo</a><a href="{{PROJECT_1_GITHUB_LINK}}">Code</a><a href="{{PROJECT_1_VIDEO_LINK}}">2-min video</a></div>
+    </div>
+
+    <div class="project">
+      <h3>{{PROJECT_2_TITLE}}</h3>
+      <p class="problem">{{PROJECT_2_PROBLEM_ONE_LINE}}</p>
+      <p class="result">{{PROJECT_2_RESULT_WITH_NUMBER}}</p>
+      <div class="tags"><span class="tag">{{TOOL_1}}</span><span class="tag">{{TOOL_2}}</span></div>
+      <div class="links"><a href="{{PROJECT_2_LIVE_LINK}}">Live demo</a><a href="{{PROJECT_2_GITHUB_LINK}}">Code</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skillbox"><b>Languages</b>{{E.G. SQL, PYTHON}}</div>
+      <div class="skillbox"><b>BI and visualisation</b>{{E.G. POWER BI, TABLEAU, EXCEL}}</div>
+      <div class="skillbox"><b>Data and cloud</b>{{E.G. MYSQL, DATABRICKS, AWS}}</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="job"><div><b>{{JOB_TITLE}}</b>, {{COMPANY}}: {{ONE_LINE_IMPACT}}</div><span>{{START}} to {{END}}</span></div>
+  </section>
+
+  <section>
+    <h2>Let's talk</h2>
+    <p>I'm looking for {{TARGET_ROLE}} roles in {{CITY_OR_REMOTE}}. The fastest way to reach me is <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> or <a href="{{LINKEDIN_URL}}">LinkedIn</a>.</p>
+  </section>
+
+  <footer>© {{YEAR}} {{FULL_NAME}}</footer>
+</div>
+</body>
+</html>

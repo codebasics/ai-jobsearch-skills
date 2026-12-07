@@ -1,0 +1,8 @@
+{
+  "name": "ai-job-search-team",
+  "version": "0.2.0",
+  "description": "A free AI job search team by Codebasics: ATS resume, one-page portfolio, job matching, tailoring and pre-networking messages, working with a Google Sheet and two free Zapier radars.",
+  "author": { "name": "Codebasics", "url": "https://codebasics.io" },
+  "homepage": "https://github.com/codebasics/ai-job-search-team",
+  "keywords": ["job search", "resume", "ATS", "portfolio", "networking", "career"]
+}
