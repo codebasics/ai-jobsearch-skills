@@ -32,7 +32,7 @@ The learner reviews and sends everything themselves.
 
 ## Version check
 
-If you can browse the web, once per conversation fetch `https://raw.githubusercontent.com/codebasics/ai-job-search-team/main/VERSION`. If it is newer than the version above, tell the learner in one line that a newer version is on github.com/codebasics/ai-job-search-team, then carry on. If you can't fetch it, skip this silently.
+If you can browse the web, once per conversation fetch `https://raw.githubusercontent.com/codebasics/ai-jobsearch-skills/main/VERSION`. If it is newer than the version above, tell the learner in one line that a newer version is on github.com/codebasics/ai-jobsearch-skills, then carry on. If you can't fetch it, skip this silently.
 
 ## Where the learner's data lives
 

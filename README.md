@@ -25,8 +25,8 @@ Build your own team of 5 job search agents in a day, 100% free.
 1. **Copy the sheet**: [Job Search Tracker, Make a copy](LINK-TO-COME). Or import `skills/ai-job-search-team/assets/job-search-tracker.xlsx` into Google Sheets.
 2. **Add the skill**:
    - **Claude app** (free plan works): download `ai-job-search-team.zip` from [Releases](../../releases), then in Claude go to Customize, Skills, add a skill, Upload, and choose the ZIP. Turn on the Google Sheets (or Google Drive) and Gmail connectors.
-   - **Claude Code**: `/plugin marketplace add codebasics/ai-job-search-team`, then `/plugin install ai-job-search-team@codebasics-job-search`.
-   - **Other coding agents** (Copilot, Cursor, Codex, Gemini CLI and more): `gh skill install codebasics/ai-job-search-team` (GitHub CLI 2.90 or later). `gh skill update` keeps it current.
+   - **Claude Code**: `/plugin marketplace add codebasics/ai-jobsearch-skills`, then `/plugin install ai-job-search-team@codebasics-job-search`.
+   - **Other coding agents** (Copilot, Cursor, Codex, Gemini CLI and more): `gh skill install codebasics/ai-jobsearch-skills` (GitHub CLI 2.90 or later). `gh skill update` keeps it current.
    - **Any other AI chat**: paste `skills/ai-job-search-team/SKILL.md` and the files it mentions as instructions.
 3. In Claude, say **"Set me up"**. It walks you through your profile, ATS resume, portfolio, dream list and the two Zapier radars.
 4. Every day, say **"What should I do today?"**
