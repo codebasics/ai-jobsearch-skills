@@ -33,7 +33,7 @@ Build your own team of 5 job search agents in a day, 100% free.
 
 ## Why Zapier?
 
-Claude only works when you open it and ask. Zapier runs on its own servers all day: on the free plan it checks your feeds every 15 minutes and writes people and jobs straight into your Google Sheet, laptop on or off. You set it up by describing it in plain English, RSS feeds are built in, and the free plan includes AI agents that can search the web. It is one of the easiest free options today, not the only one: the skill shows the free alternatives (Claude on its own, Make, n8n, Google Apps Script).
+Claude can run tasks on a schedule only on its paid plans (Pro and up). Zapier does it on the free plan, on its own servers all day: on the free plan it checks your feeds every 15 minutes and writes people and jobs straight into your Google Sheet, laptop on or off. You set it up by describing it in plain English, RSS feeds are built in, and the free plan includes AI agents that can search the web. It is one of the easiest free options today, not the only one: the skill shows the free alternatives (Claude on its own, Make, n8n, Google Apps Script).
 
 Free plan limits change, so check [zapier.com/pricing](https://zapier.com/pricing).
 

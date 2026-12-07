@@ -2,7 +2,7 @@
 
 ## Why Zapier (explain this to the learner)
 
-- **It works when you don't.** Claude only works when you open it and ask. Zapier runs on its own servers all day; on the free plan it checks for new data every 15 minutes, laptop on or off.
+- **It works when you don't, for free.** Claude can run tasks on a schedule only on its paid plans (Pro and up). Zapier runs on its own servers all day; on the free plan it checks for new data every 15 minutes, laptop on or off.
 - **It writes straight into the Google Sheet**, so people and jobs are waiting as rows when the learner opens Claude.
 - **No code, no server.** Describe a Zap in plain English and Zapier builds it. RSS is built in: one trigger can watch up to 10 feeds.
 - **Free AI agents that can search the web**, which is how the Network Radar finds people.
