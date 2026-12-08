@@ -23,6 +23,8 @@ One sheet that the learner, Claude and Zapier all use. Template: `../assets/job-
 ## Rules when you update it
 
 - Rows from the Job Radar arrive without an ID or Score. Give each new job the next ID in sequence when you score it. Never reuse an ID.
+- **"#N" always means the job whose ID column is N**, never its rank in a list or its row number. Before you write to a Jobs row, check that its ID, Company and Role are the job you mean.
+- Write dates as YYYY-MM-DD.
 - Never delete rows. Change Status instead.
 - **"Mark job #N applied"**: Status to Applied, Applied date to today.
 - If you can't write to the sheet, show the exact rows to paste, in column order.

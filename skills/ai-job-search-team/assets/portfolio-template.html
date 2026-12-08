@@ -3,93 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{FULL_NAME}} · {{TARGET_ROLE}}</title>
-<meta name="description" content="{{FULL_NAME}}, {{TARGET_ROLE}}. {{ONE_LINE_PROOF}}">
+<title>Portfolio</title>
+<meta name="description" content="Portfolio">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+  EDIT ONLY THE PORTFOLIO DATA BELOW. Everything else draws itself.
+  Rules: real facts from the resume only. Empty "" or [] hides that item.
+  Links: full https:// URLs. Resume: the PDF file name uploaded next to index.html.
+  stat.value: write "before → after" (e.g. "3 hrs → 5 min") to show it as a change.
+  projects[].metric is optional: one real number from that project's result.
+============================================================ -->
+<script>
+const PORTFOLIO = {
+  name: "Your Name",
+  role: "Your Target Role",
+  city: "Your City",
+  status: "Open to Your Target Role roles in Your City, hybrid or remote",
+  headline: "One line of proof: what you build, for whom, and why it matters.",
+  stat: { value: "0 → 0", label: "Your best real number, with what it measured" },
+  links: {
+    resume: "Your_Name_Resume.pdf",
+    github: "https://github.com/your-username",
+    linkedin: "https://www.linkedin.com/in/your-profile",
+    email: "you@example.com"
+  },
+  projects: [
+    {
+      title: "Project One Title",
+      problem: "The business problem in one line.",
+      result: "The result, with a real number from your resume.",
+      metric: { value: "0%", label: "What that number measured" },
+      tags: ["Tool 1", "Tool 2", "Tool 3"],
+      links: [ { label: "Code", url: "https://github.com/your-username/project-one" },
+               { label: "Live demo", url: "" } ]
+    },
+    {
+      title: "Project Two Title",
+      problem: "The business problem in one line.",
+      result: "The result, with a real number from your resume.",
+      metric: { value: "", label: "" },
+      tags: ["Tool 1", "Tool 2"],
+      links: [ { label: "Code", url: "https://github.com/your-username/project-two" } ]
+    }
+  ],
+  skills: [
+    { group: "Languages", items: ["Skill 1", "Skill 2"] },
+    { group: "BI and reporting", items: ["Skill 1", "Skill 2"] }
+  ],
+  experience: [
+    { title: "Job Title", company: "Company", dates: "Mon YYYY to Present",
+      points: ["One line of impact with a real number."] }
+  ],
+  education: [
+    { degree: "Degree, Subject", school: "College", dates: "YYYY" }
+  ],
+  talk: "I'm looking for Your Target Role roles in Your City. The fastest way to reach me is email."
+};
+</script>
+<!-- ================= END OF PORTFOLIO DATA ================= -->
+
 <style>
-  :root{--ink:#14202e;--muted:#5b6777;--line:#e3e8ef;--bg:#f7f9fc;--card:#fff;--accent:#2563eb;--accent-soft:#eaf1fe}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 64px}
-  header h1{font-size:40px;line-height:1.15;margin:0 0 6px}
-  .role{font-size:20px;color:var(--accent);font-weight:600;margin:0 0 12px}
-  .proof{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:640px}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-  section{margin-top:48px}
-  h2{font-size:22px;margin:0 0 16px}
-  .project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-  .project h3{margin:0 0 6px;font-size:19px}
-  .problem{color:var(--muted);margin:0 0 10px}
-  .result{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-weight:600}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
-  .links a{margin-right:14px;color:var(--accent);font-weight:600;text-decoration:none}
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .skillbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .skillbox b{display:block;margin-bottom:4px}
-  .job{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
-  .job span{color:var(--muted);white-space:nowrap}
-  footer{margin-top:56px;color:var(--muted);font-size:14px}
-  @media(max-width:600px){header h1{font-size:32px}.job{flex-direction:column;gap:0}}
+:root{--bg:#f3f4f1;--ink:#17211d;--ink2:#3b4742;--mute:#5d6863;--line:rgba(23,33,29,.16);--line2:rgba(23,33,29,.08);--acc:#0a6a4a;--accbg:rgba(10,106,74,.09);--sel:#cfe6da;
+--disp:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--text:"Source Serif 4",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1);--lab:136px}
+:root[data-theme=dark]{--bg:#0f1412;--ink:#e5ebe7;--ink2:#bac4bf;--mute:#8f9a95;--line:rgba(229,235,231,.17);--line2:rgba(229,235,231,.08);--acc:#74d6aa;--accbg:rgba(116,214,170,.1);--sel:#22463a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1412;--ink:#e5ebe7;--ink2:#bac4bf;--mute:#8f9a95;--line:rgba(229,235,231,.17);--line2:rgba(229,235,231,.08);--acc:#74d6aa;--accbg:rgba(116,214,170,.1);--sel:#22463a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--sel)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--line);transition:text-decoration-color .2s,color .2s}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;font:600 14px var(--disp);z-index:9;text-decoration:none}
+.skip:focus{top:12px}
+.page{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,96px)}
+.ui,nav,.meta,.lbl,.links,.mx,h2,h3,.fig,.foot,button{font-family:var(--disp)}
+/* index column */
+aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:clamp(48px,9vh,96px) 0 40px}
+h1{font:800 clamp(52px,6.2vw,84px)/.9 var(--disp);font-variation-settings:"wdth" 70;letter-spacing:-.015em;margin:0 0 22px;overflow-wrap:anywhere}
+.role{font:600 19px/1.3 var(--disp);margin:0}
+.status{font:400 15px/1.5 var(--disp);color:var(--mute);margin:8px 0 0;max-width:34ch}
+nav{margin:clamp(36px,8vh,72px) 0 0}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:flex;align-items:center;gap:14px;padding:7px 0;font:600 13px/1 var(--disp);letter-spacing:.01em;color:var(--mute);text-decoration:none}
+nav a:before{content:"";height:1px;width:28px;background:currentColor;transition:width .3s var(--ease)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a:hover:before,nav a.on:before{width:64px}
+nav a.on:before{background:var(--acc);height:2px}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font:500 15px/1 var(--disp)}
+.links a{padding:6px 0;text-decoration:underline;text-decoration-color:var(--line)}
+.links a:hover{text-decoration-color:var(--acc)}
+.tg{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);font:500 13px/1 var(--disp);padding:8px 12px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s}
+.tg:hover{color:var(--ink);border-color:var(--ink)}
+/* main column */
+main{padding:clamp(48px,9vh,96px) 0 0;min-width:0}
+.lede{font:400 clamp(24px,2.5vw,32px)/1.3 var(--text);letter-spacing:-.01em;margin:6px 0 0;max-width:30ch;text-wrap:pretty}
+.key{margin:clamp(40px,7vh,72px) 0 0;padding:22px 0 0;position:relative}
+.rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:left;animation:draw 1s var(--ease) both}
+.fig{display:flex;flex-wrap:wrap;align-items:center;gap:0 .28em;font:700 clamp(52px,7vw,104px)/1 var(--disp);font-variation-settings:"wdth" 72;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;margin:0}
+.was{color:var(--mute);font-weight:500}
+.now{color:var(--acc)}
+.to{display:inline-block;width:.9em;height:2px;background:currentColor;position:relative;color:var(--mute);transform-origin:left;animation:draw .6s .55s var(--ease) both}
+.to:after{content:"";position:absolute;right:-1px;top:-5px;width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.key .cap{font:400 16px/1.5 var(--disp);color:var(--ink2);margin:18px 0 0;max-width:46ch}
+@keyframes draw{from{transform:scaleX(0)}}
+section{padding:clamp(72px,12vh,128px) 0 0;scroll-margin-top:24px}
+h2{font:700 15px/1 var(--disp);letter-spacing:.01em;margin:0 0 8px;padding:0 0 14px;border-bottom:1px solid var(--ink)}
+/* case studies */
+.case{padding:36px 0 40px;border-bottom:1px solid var(--line)}
+.case:last-child{border-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end}
+h3{font:700 clamp(26px,2.6vw,34px)/1.1 var(--disp);font-variation-settings:"wdth" 88;letter-spacing:-.01em;margin:0}
+.tags{grid-column:1;font:500 14px/1.4 var(--disp);color:var(--mute);margin:0}
+.mx{grid-column:2;grid-row:1/3;text-align:right;max-width:22ch;text-wrap:balance}
+.mx b{display:block;font-weight:700;font-size:clamp(44px,4.6vw,64px);line-height:.95;font-variation-settings:"wdth" 72;font-variant-numeric:tabular-nums lining-nums;color:var(--acc);letter-spacing:-.01em}
+.mx span{display:block;font:500 13px/1.35 var(--disp);color:var(--mute);margin-top:8px}
+dl{margin:26px 0 0;display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:14px 24px}
+dt{font:600 13px/1.9 var(--disp);color:var(--mute)}
+dd{margin:0;max-width:60ch}
+dd{color:var(--ink2)}
+dd.res{color:var(--ink)}
+dt.res{color:var(--acc)}
+.go{display:flex;flex-wrap:wrap;gap:4px 22px;font:600 15px/1 var(--disp)}
+.go a{padding:6px 0;color:var(--acc);text-decoration:underline;text-decoration-color:transparent}
+.go a:hover{text-decoration-color:currentColor}
+.go a span{display:inline-block;transition:transform .25s var(--ease)}
+.go a:hover span{transform:translate(2px,-2px)}
+/* rows: experience, skills, education */
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.when{font:500 14px/1.6 var(--disp);color:var(--mute);font-variant-numeric:tabular-nums;margin:0}
+.row h3{font-size:20px;font-variation-settings:"wdth" 100;line-height:1.3}
+.row h3 span{font-weight:500;color:var(--mute)}
+.row ul{margin:10px 0 0;padding:0;list-style:none}
+.row li{position:relative;padding-left:20px;margin:0 0 6px;max-width:62ch;color:var(--ink2)}
+.row li:before{content:"";position:absolute;left:0;top:.8em;width:9px;height:1px;background:var(--mute)}
+.sk dt{font:600 14px/1.45 var(--disp);color:var(--ink);padding-right:8px}
+.sk{grid-template-columns:var(--lab) minmax(0,1fr);gap:0 24px;margin:0}
+.sk dt,.sk dd{padding:16px 0;border-bottom:1px solid var(--line2)}
+.sk dd{color:var(--ink2)}
+.sk dt:nth-last-child(2),.sk dd:last-child{border-bottom:0}
+/* contact */
+.talk{font:400 clamp(22px,2.3vw,28px)/1.35 var(--text);max-width:32ch;margin:28px 0 0;text-wrap:pretty}
+.mail{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin:28px 0 0}
+.mail a{font:600 clamp(22px,2.6vw,32px)/1.2 var(--disp);color:var(--acc);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.18em;overflow-wrap:anywhere}
+.mail a:hover{text-decoration-color:currentColor}
+.cp{background:none;border:0;padding:8px 0;color:var(--mute);font:500 14px/1 var(--disp);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}
+.cp:hover{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:clamp(80px,14vh,140px) 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.foot a{color:var(--mute)}
+/* phones and tablets */
+@media (max-width:960px){
+  .page{display:block}
+  aside{position:static;height:auto;padding:40px 0 0}
+  h1{font-size:clamp(48px,13vw,76px);margin-bottom:16px}
+  nav{display:none}
+  .links{margin-top:28px;gap:4px 20px}
+  main{padding-top:44px}
+  .lede{max-width:none}
+  section{padding-top:72px}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .top{grid-template-columns:1fr}
+  .mx{grid-column:1;grid-row:auto;text-align:left;margin-top:14px;max-width:none}
+  .mx span{margin-top:6px}
+  .links a,.go a,.foot a,.mail a,.cp,.tg{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding-top:0;padding-bottom:0}
+  dl{grid-template-columns:1fr;gap:4px}
+  dt{line-height:1.5}
+  dd{margin-bottom:14px}
+  .row,.sk{grid-template-columns:1fr}
+  .row{gap:2px}
+  .sk dt{padding:16px 0 2px;border:0}
+  .sk dd{padding:0 0 16px}
+  .fig{font-size:clamp(46px,14vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{aside{position:static;height:auto}nav,.tg,.cp,.skip{display:none}.page{display:block}body{background:#fff;color:#000}section{padding-top:32px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <h1>{{FULL_NAME}}</h1>
-    <p class="role">{{TARGET_ROLE}} · {{CITY}}</p>
-    <p class="proof">{{ONE_LINE_PROOF}}</p>
-    <div class="btns">
-      <a class="btn pri" href="{{RESUME_PDF_LINK}}">Resume</a>
-      <a class="btn" href="{{LINKEDIN_URL}}">LinkedIn</a>
-      <a class="btn" href="{{GITHUB_URL}}">GitHub</a>
-      <a class="btn" href="mailto:{{EMAIL}}">Email me</a>
-    </div>
-  </header>
-
-  <section>
-    <h2>Featured projects</h2>
-
-    <!-- Repeat this block for up to 3 projects, best one first. Delete unused blocks. -->
-    <div class="project">
-      <h3>{{PROJECT_1_TITLE}}</h3>
-      <p class="problem">{{PROJECT_1_PROBLEM_ONE_LINE}}</p>
-      <p class="result">{{PROJECT_1_RESULT_WITH_NUMBER}}</p>
-      <div class="tags"><span class="tag">{{TOOL_1}}</span><span class="tag">{{TOOL_2}}</span><span class="tag">{{TOOL_3}}</span></div>
-      <div class="links"><a href="{{PROJECT_1_LIVE_LINK}}">Live demo</a><a href="{{PROJECT_1_GITHUB_LINK}}">Code</a><a href="{{PROJECT_1_VIDEO_LINK}}">2-min video</a></div>
-    </div>
-
-    <div class="project">
-      <h3>{{PROJECT_2_TITLE}}</h3>
-      <p class="problem">{{PROJECT_2_PROBLEM_ONE_LINE}}</p>
-      <p class="result">{{PROJECT_2_RESULT_WITH_NUMBER}}</p>
-      <div class="tags"><span class="tag">{{TOOL_1}}</span><span class="tag">{{TOOL_2}}</span></div>
-      <div class="links"><a href="{{PROJECT_2_LIVE_LINK}}">Live demo</a><a href="{{PROJECT_2_GITHUB_LINK}}">Code</a></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="skillbox"><b>Languages</b>{{E.G. SQL, PYTHON}}</div>
-      <div class="skillbox"><b>BI and visualisation</b>{{E.G. POWER BI, TABLEAU, EXCEL}}</div>
-      <div class="skillbox"><b>Data and cloud</b>{{E.G. MYSQL, DATABRICKS, AWS}}</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Experience</h2>
-    <div class="job"><div><b>{{JOB_TITLE}}</b>, {{COMPANY}}: {{ONE_LINE_IMPACT}}</div><span>{{START}} to {{END}}</span></div>
-  </section>
-
-  <section>
-    <h2>Let's talk</h2>
-    <p>I'm looking for {{TARGET_ROLE}} roles in {{CITY_OR_REMOTE}}. The fastest way to reach me is <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> or <a href="{{LINKEDIN_URL}}">LinkedIn</a>.</p>
-  </section>
-
-  <footer>© {{YEAR}} {{FULL_NAME}}</footer>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="top">
+  <aside id="side"><noscript><h1>Portfolio</h1><p>Please turn on JavaScript to see this portfolio, or open the resume PDF in this folder.</p></noscript></aside>
+  <main id="main"></main>
 </div>
+
+<script>
+(function(){
+  var P = typeof PORTFOLIO !== "undefined" ? PORTFOLIO : null;
+  var $ = function(id){ return document.getElementById(id); };
+  if (!P) { $("main").innerHTML = "<p>Portfolio data has a typo. Check the PORTFOLIO block at the top of this file.</p>"; return; }
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var url = function(u){ u = String(u || "").trim(); return /^(javascript|data|vbscript):/i.test(u) ? "" : u; };
+  var arr = function(a){ return Array.isArray(a) ? a.filter(Boolean) : []; };
+  var ext = function(u){ return /^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : ""; };
+  var link = function(href, text, inner){ href = url(href); return href ? '<a href="' + esc(href) + '"' + ext(href) + ">" + esc(text) + (inner || "") + "</a>" : ""; };
+  var L = P.links || {}, mail = L.email ? "mailto:" + L.email : "";
+
+  document.title = P.name + (P.role ? ", " + P.role : "");
+  var d = document.querySelector("meta[name=description]");
+  if (d) d.setAttribute("content", P.name + ", " + (P.role || "") + ". " + (P.headline || ""));
+
+  /* theme: system by default, the button remembers a choice */
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  var isDark = function(){ var t = root.getAttribute("data-theme"); return t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); };
+
+  /* sections */
+  var S = [], N = [];
+  var add = function(id, title, body){ if (!body) return; N.push('<li><a href="#' + id + '">' + esc(title) + "</a></li>"); S.push('<section id="' + id + '" aria-labelledby="h-' + id + '"><h2 id="h-' + id + '">' + esc(title) + "</h2>" + body + "</section>"); };
+
+  add("work", "Selected work", arr(P.projects).map(function(p){
+    var m = p.metric && p.metric.value ? '<div class="mx"><b>' + esc(p.metric.value) + "</b>" + (p.metric.label ? "<span>" + esc(p.metric.label) + "</span>" : "") + "</div>" : "";
+    var tags = arr(p.tags), ls = arr(p.links).map(function(l){ return link(l.url, l.label || "Link", ' <span aria-hidden="true">&#8599;</span>'); }).join("");
+    return '<article class="case"><div class="top"><h3>' + esc(p.title) + "</h3>" + m + (tags.length ? '<p class="tags">' + tags.map(esc).join(", ") + "</p>" : "") + "</div><dl>" +
+      (p.problem ? "<dt>Problem</dt><dd>" + esc(p.problem) + "</dd>" : "") +
+      (p.result ? '<dt class="res">Result</dt><dd class="res">' + esc(p.result) + "</dd>" : "") +
+      (ls ? '<dt>Links</dt><dd class="go">' + ls + "</dd>" : "") + "</dl></article>";
+  }).join(""));
+
+  add("experience", "Experience", arr(P.experience).map(function(e){
+    var pts = arr(e.points);
+    return '<div class="row"><p class="when">' + esc(e.dates) + "</p><div><h3>" + esc(e.title) + (e.company ? " <span>at " + esc(e.company) + "</span>" : "") + "</h3>" +
+      (pts.length ? "<ul>" + pts.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") + "</div></div>";
+  }).join(""));
+
+  var sk = arr(P.skills).filter(function(g){ return arr(g.items).length; });
+  add("skills", "Skills", sk.length ? '<dl class="sk">' + sk.map(function(g){ return "<dt>" + esc(g.group) + "</dt><dd>" + arr(g.items).map(esc).join(", ") + "</dd>"; }).join("") + "</dl>" : "");
+
+  add("education", "Education", arr(P.education).map(function(e){
+    return '<div class="row"><p class="when">' + esc(e.dates) + "</p><div><h3>" + esc(e.degree) + "</h3>" + (e.school ? '<p class="when">' + esc(e.school) + "</p>" : "") + "</div></div>";
+  }).join(""));
+
+  add("contact", "Contact", (P.talk ? '<p class="talk">' + esc(P.talk) + "</p>" : "") +
+    (L.email ? '<div class="mail">' + link(mail, L.email) + '<button class="cp" type="button" id="cp">Copy email</button></div>' : ""));
+
+  /* index column */
+  var links = link(L.resume, "Resume (PDF)") + link(L.github, "GitHub") + link(L.linkedin, "LinkedIn") + link(mail, "Email");
+  $("side").innerHTML = "<h1>" + esc(P.name) + "</h1>" +
+    (P.role || P.city ? '<p class="role">' + esc([P.role, P.city].filter(Boolean).join(", ")) + "</p>" : "") +
+    (P.status ? '<p class="status">' + esc(P.status) + "</p>" : "") +
+    (N.length ? '<nav aria-label="Sections"><ol>' + N.join("") + "</ol></nav>" : "") +
+    '<div class="links">' + links + '<button class="tg" type="button" id="tg"></button></div>';
+
+  /* headline and key figure */
+  var head = "", st = P.stat || {};
+  if (P.headline) head += '<p class="lede">' + esc(P.headline) + "</p>";
+  if (st.value) {
+    var v = String(st.value), m = v.split(/\s*(?:→|->)\s*/), fig;
+    fig = m.length === 2 && m[0] && m[1]
+      ? '<span class="was">' + esc(m[0]) + '</span><span class="to" aria-hidden="true"></span><span class="sr"> to </span><span class="now">' + esc(m[1]) + "</span>"
+      : '<span class="now">' + esc(v) + "</span>";
+    head += '<div class="key"><span class="rule" aria-hidden="true"></span><p class="fig">' + fig + "</p>" + (st.label ? '<p class="cap">' + esc(st.label) + "</p>" : "") + "</div>";
+  }
+  $("main").innerHTML = head + S.join("") +
+    '<footer class="foot"><span>&copy; ' + new Date().getFullYear() + " " + esc(P.name) + "</span>" + '<a href="#top">Back to top</a></footer>';
+
+  /* theme button */
+  var tg = $("tg");
+  var label = function(){ var dk = isDark(); tg.textContent = dk ? "Light" : "Dark"; tg.setAttribute("aria-label", dk ? "Switch to light theme" : "Switch to dark theme"); };
+  label();
+  tg.addEventListener("click", function(){ var t = isDark() ? "light" : "dark"; root.setAttribute("data-theme", t); try { localStorage.setItem("theme", t); } catch (e) {} label(); });
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", label); }
+
+  /* copy email */
+  var cp = $("cp");
+  if (cp) cp.addEventListener("click", function(){
+    var done = function(){ cp.textContent = "Copied"; setTimeout(function(){ cp.textContent = "Copy email"; }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(L.email).then(done, function(){ location.href = mail; });
+    else location.href = mail;
+  });
+
+  /* current section in the index */
+  var navLinks = document.querySelectorAll("nav a");
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (!e.isIntersecting) return;
+        navLinks.forEach(function(a){ var on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    document.querySelectorAll("main section").forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
