@@ -11,10 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build ZIP for the Claude app
         run: cd skills && zip -r ../ai-job-search-team.zip ai-job-search-team -x '*.DS_Store'
+      - name: Build plugin ZIP for the Claude app
+        run: zip -r ai-job-search-team-plugin.zip .claude-plugin/plugin.json README.md skills -x '*.DS_Store'
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            ai-job-search-team-plugin.zip
             ai-job-search-team.zip
             skills/ai-job-search-team/assets/job-search-tracker.xlsx
           generate_release_notes: true

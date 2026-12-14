@@ -5,39 +5,31 @@
 - **It works when you don't, for free.** Claude can run tasks on a schedule only on its paid plans (Pro and up). Zapier runs on its own servers all day; on the free plan it checks for new data every 15 minutes, laptop on or off.
 - **It writes straight into the Google Sheet**, so people and jobs are waiting as rows when the learner opens Claude.
 - **No code, no server.** Describe a Zap in plain English and Zapier builds it. RSS is built in: one trigger can watch up to 10 feeds.
-- **Free AI agents that can search the web**, which is how the Network Radar finds people.
+- **AI steps that can search the web** (AI by Zapier), which is how the Network Radar finds people.
 - **Honest take**: it is one of the easiest free options today, not the only one (alternatives at the end).
 
-Free plan limits at the time of writing (check zapier.com/pricing): Zaps have 100 tasks a month and two steps (one trigger, one action). Zapier Agents have a separate free allowance of 400 activities a month, up to 10 per run.
+Limits at the time of writing (check zapier.com/pricing): the Free plan has 100 tasks a month and two-step Zaps. New accounts often start with a Pro trial, a good time to build and test everything. Zapier Agents are being folded into Zaps as "AI by Zapier" steps, billed in tasks, so build the Network Radar as a Zap.
 
 Prerequisite: the Job Search Tracker Google Sheet with its tab and column names unchanged.
 
-## 1. Network Radar (Zapier Agent)
+## 1. Network Radar (a Zap with an AI by Zapier step)
 
-Once a day it takes one company from the Dream list (the one checked longest ago), finds 2 people there, and adds them to the People tab. Ten companies are checked about every 10 days.
+Once a week it takes one company from the Dream list, finds 2 real people there, and adds them to the People tab.
 
-1. Go to agents.zapier.com and create an agent called **Network Radar**.
-2. Give it access to the **Job Search Tracker** sheet (find rows, create rows, update rows) and turn on web search.
-3. Trigger: a schedule, once a day.
-4. Paste these instructions:
+1. On the Zapier home page, describe it in plain English (change the sheet name and time zone to yours):
 
 ```
-You research one dream company per run for a job seeker and record the right people.
-Stay within 10 activities per run. Use only public, professional information.
-Never look for personal contact details. Never message, follow or comment on anyone.
-
-1. In the "Dream list" tab, pick the company with the oldest (or empty) "Last Radar check".
-2. Read the target roles from the "Profile" tab.
-3. Do one web search for people at that company in teams that hire those roles:
-   hiring managers, team leads, recent hires, tech recruiters, with public LinkedIn
-   or X profiles, blog posts or talks. Prefer people active in the last 60 days.
-4. Add up to 2 new people to the "People" tab: Company, Name, Role, Type,
-   LinkedIn URL, X URL, Latest post or talk, Post link, Found by = "Network Radar",
-   Date found = today, Stage = "To follow". Skip anyone already in the tab.
-5. Set "Last Radar check" for that company to today.
+Every Monday at 8 am (my time zone), use an AI by Zapier step to find people at one of my dream companies.
+Read the Dream list tab of my Google Sheet "Job Search Tracker". Pick one company, starting with priority 1, and skip any company already searched in the last 7 days (check Date found in the People tab).
+Search the web for up to 2 real people at that company: a hiring manager in my target field, a recruiter, or someone recently hired in my target role.
+Limit each run to 3 web searches and 3 page reads, and stop once you have 2 verified people. Skip anyone already in the People tab.
+For each person, add a row to the People tab: Company, Name, Role, Type, LinkedIn URL, X URL, Latest post or talk, Post link, Found by = "Network Radar", Date found = today (YYYY-MM-DD).
+Use only public information. If you can't find something, leave it blank. Never invent names or links. Never message or contact anyone.
+Keep it to two steps: Schedule by Zapier and one AI by Zapier step.
 ```
 
-5. Run it once and check the rows. Watch the activity count on the first few runs; if runs use too many, switch the schedule to every other day.
+2. Approve Zapier's plan. Start without the schedule, click **Run** once, and check the new rows (a run takes 2 to 5 minutes).
+3. Check the task count on the run page. In our tests one run used about 50 tasks with the limits above (about 145 without them). Then add the weekly schedule. On the Free plan (100 tasks a month), run it once a month, or switch the schedule off and click Run when you want new people.
 
 ## 2. Job Radar (two-step Zap, built with Next Gen Zaps)
 

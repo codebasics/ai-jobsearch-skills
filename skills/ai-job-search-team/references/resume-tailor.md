@@ -2,7 +2,7 @@
 
 ## Resume Tailor
 
-1. Read the job (Jobs tab row and the job link if you can open it). Pull out the must-have skills, the nice-to-haves, the main problem the team solves, and the words they repeat.
+1. Read the job: the Jobs row whose **ID** is N, and the job link if you can open it. If you can't open it, use the description the learner pasted, or ask for it. Never use a similar listing. Pull out the must-have skills, the nice-to-haves, the main problem the team solves, and the words they repeat.
 2. Build the tailored resume from the master resume:
    - Reorder bullets and projects so the most relevant proof comes first.
    - Use the job's words only where they truly describe what the learner did.
@@ -14,7 +14,7 @@
 
 ## Portfolio Coach
 
-Follow "Tailoring for a job" in `portfolio.md`: 3 specific suggestions. If the learner agrees, produce the updated `index.html` to upload to GitHub Pages.
+Follow "Tailoring for a job" in `portfolio.md`: 3 specific suggestions. If the learner agrees, edit **only the `PORTFOLIO` data block** in their `index.html` (reorder projects, adjust headline, stat or a skills group). Never rewrite the HTML or design. Give them the updated `index.html` to upload to GitHub Pages.
 
 ## Then
 
